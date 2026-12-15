@@ -86,6 +86,14 @@
 
            ("ab[e/]cd.i" "ab[e/]cd.i")
            ("ab[/c" "ab[/c")
+
+           ("a*.js" "a\\*.js")
+           ("a?.js" "a\\?.js")
+           ("a[b].js" "a\\[b\\].js")
+           ("a{b,c}.js" "a\\{b,c\\}.js")
+           ("a,b.js" "a\\,b.js")
+           ("a,b.js" "{a\\,b,c}.js")
+           ("c.js" "{a\\,b,c}.js")
            ))
         (cases-nil
          '(("a.js" "b.js")
@@ -126,6 +134,13 @@
            ("1.js" "{3..6}.js")
            ("-1.js" "{0..3}.js")
            ("-1.js" "{3..-3}.js")
+
+           ("ab.js" "a\\*.js")
+           ("ab.js" "a\\?.js")
+           ("ab.js" "a\\[ab\\].js")
+           ("b.js" "a\\{b,c\\}.js")
+           ("a.js" "{a\\,b,c}.js")
+           ("b.js" "{a\\,b,c}.js")
            )))
     (dolist (args cases-t)
       (message "-> t: %S" `(editorconfig-fnmatch-p ,@args))
