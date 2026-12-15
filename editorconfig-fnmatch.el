@@ -157,7 +157,11 @@ translation is found for PATTERN."
               index (1+ index))
 
         (push
-         (cl-case current-char
+         (cl-case (unless (and is-escaped
+                               (memq current-char '(?* ?? ?\[ ?\] ?{ ?} ?,)))
+                    ;; A backslash makes these ordinary characters: fall
+                    ;; through to the default case.
+                    current-char)
            (?*
             (setq pos index)
             (if (and (< pos length)

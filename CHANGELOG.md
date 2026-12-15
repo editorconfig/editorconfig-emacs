@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Section names now match a backslash-escaped `*`, `?`, `[`, `]`, `{`, `}` or `,`
+  literally instead of treating it as a wildcard
+
 ### Security
 
 
