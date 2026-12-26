@@ -65,7 +65,7 @@ Options:
   "Parse arguments and return list.
 
 List returned will be looked like (FILES CONFNAME VERSION).
-If either -v, --version, -h or --help option apprears, exit emacs immediately
+If either -v, --version, -h or --help option appears, exit emacs immediately
 with required output."
   (unless argv
     (message editorconfig-bin-help-message)
